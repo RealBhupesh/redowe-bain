@@ -22,7 +22,8 @@ npm run build    # production files in dist/
 
 - The use cases and demo are illustrative and labelled that way. Replace them with real projects when you have them.
 - The contact form opens the visitor's email app. It does not send anything to a server.
-- Photos are from Unsplash under the [Unsplash License](https://unsplash.com/license), free for commercial use. Photographers: Dalibor Perina, Craig Hughes, James Toose, Jevgeni Fil, Angelo Casto, Christoph Nolte, Chris Blonk, Kelly Sikkema, BaljkanN4, Johan Mouchet, Jakub Żerdzicki, Zulfugar Karimov, Tim van der Kuip.
+- Photos are from Unsplash under the [Unsplash License](https://unsplash.com/license) and the hero film is cut from [Coverr](https://coverr.co/license) clips. Both are free for commercial use. All share one warm, muted colour grade; grade new pictures to match. Photographers: Creatopy, TheStandingDesk, Vitaly Gariev, Yolk CoWorking, Adrian Sulyok, Daniel McCullough, Helena Lopes, Luke Caunt, Romain Dancre.
+- The hero film is `public/video/reel.mp4` (desktop) and `reel-small.mp4` (phones). Its still frame is `src/assets/photos/hero.jpg`.
 - The people shown are stock models, not the team.
 - When you have a domain, update `site` in `astro.config.mjs` and the URL in `public/robots.txt`.
 - The earlier Redowl Studio version is in git at commit `ef3f07b`.

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import watcher from '../assets/photos/watcher.jpg';
+import stage from '../assets/photos/stage.jpg';
 import { useCases } from '../data/useCases';
 const demos = useCases.filter((u) => u.demo).map((u) => ({ id: u.id, ...u.demo! }));
 ---
@@ -12,18 +12,18 @@ const demos = useCases.filter((u) => u.demo).map((u) => ({ id: u.id, ...u.demo! 
     </div>
   </div>
   <div class="stage">
+    <Image class="stage-bg" src={stage} alt="" widths={[800, 1400, 2000]} sizes="100vw" />
     {demos.map((d, i) => (
       <div class:list={['panel', { current: i === 0 }]} data-panel={d.id}>
-        <div class="note" data-at="0"><h3>{d.from}</h3><p>{d.input}</p></div>
-        <ol class="steps">{d.steps.map((s, j) => <li data-at={j + 1}>{s}</li>)}</ol>
-        <div class="note" data-at="4">
+        <div class="col" data-at="0"><h3>{d.from}</h3><p>{d.input}</p></div>
+        <div class="col"><h3>What the AI does</h3><ol class="steps">{d.steps.map((s, j) => <li data-at={j + 1}>{s}</li>)}</ol></div>
+        <div class="col" data-at="4">
           <h3>{d.outTitle}</h3><p>{d.output}</p>
           <button class="approve" type="button" data-done={d.done}>{d.action}</button>
           <p class="done" role="status"></p>
         </div>
       </div>
     ))}
-    <Image class="watcher" src={watcher} alt="" widths={[400, 800, 1100]} sizes="400px" />
   </div>
   <p class="caption">Made-up examples. Yours would run on your own systems and rules.</p>
 </section>

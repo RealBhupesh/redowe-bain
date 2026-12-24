@@ -1,0 +1,30 @@
+---
+import { getImage } from 'astro:assets';
+import hero from '../assets/photos/hero.jpg';
+const poster = await getImage({ src: hero, width: 1600, format: 'webp' });
+---
+<div class="reel">
+  <video poster={poster.src} muted loop playsinline preload="metadata" aria-label="Film of people at work: a city skyline, a mill, a design desk, a building site, an office, and a workshop">
+    <source src="/video/reel-small.mp4" type="video/mp4" media="(max-width: 799px)" />
+    <source src="/video/reel.mp4" type="video/mp4" />
+  </video>
+  <button class="reel-btn" type="button" hidden>Pause</button>
+</div>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.reel video')!;
+  const btn = document.querySelector<HTMLButtonElement>('.reel-btn')!;
+  btn.hidden = false;
+  const sync = () => { btn.textContent = video.paused ? 'Play film' : 'Pause'; };
+  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  btn.addEventListener('click', () => {
+    stopped = !video.paused;
+    if (stopped) video.pause(); else video.play();
+  });
+  sync();
+  // Only spend battery while the film is on screen.
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !stopped) video.play().catch(sync); else video.pause();
+  }).observe(video);
+</script>

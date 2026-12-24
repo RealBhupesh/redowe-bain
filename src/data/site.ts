@@ -18,7 +18,7 @@ export const services = [
     name: 'Automations',
     text: 'The repetitive work between your apps, handled. AI reads what comes in, decides where it goes, and does the typing.',
     goodFor: ['Sorting an inbox', 'Copying details between systems', 'Chasing replies and follow-ups'],
-    art: 'inbox',
+    art: 'automations',
   },
   {
     id: 'assistants',

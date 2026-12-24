@@ -7,13 +7,14 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.j
 const file = files[`../assets/photos/${name}.jpg`];
 if (!file) throw new Error(`Missing photo: ${name}.jpg`);
 const alts: Record<string, string> = {
-  inbox: 'Six black mailboxes on an orange wall, two stuffed with post',
-  invoices: 'Hands holding a printed form over a desk with a calculator and coffee',
-  support: 'A support agent with a headset smiling at her desk',
-  leads: 'Two people in conversation across a cafe table, seen from above',
-  reports: 'A hand holding a page of printed charts above a desk',
-  knowledge: 'A row of red ring binders on a shelf',
-  custom: 'Two developers at work in a bright office',
+  automations: 'People walking through a large, bright warehouse',
+  inbox: 'Two colleagues at a standing desk by a window',
+  support: 'A guest talking with a receptionist at a wooden front desk',
+  invoices: 'Two people signing papers on a dark table',
+  leads: 'Two women in conversation at an office desk',
+  reports: 'Colleagues reviewing work on laptops in a studio',
+  knowledge: 'An archive room lined with labelled storage boxes',
+  custom: 'Hands drawing on a rolled-out technical plan',
 };
 ---
 <Image class="photo" src={file.default} alt={alts[name] ?? ''} widths={[480, 800, 1200, 1800]} sizes={sizes} />

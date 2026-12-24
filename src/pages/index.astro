@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
-import approach from '../assets/photos/approach.jpg';
-import OwlRow from '../components/OwlRow.astro';
+import team from '../assets/photos/team.jpg';
+import Reel from '../components/Reel.astro';
 import ServiceRows from '../components/ServiceRows.astro';
 import Demo from '../components/Demo.astro';
 import UseCaseCard from '../components/UseCaseCard.astro';
@@ -20,7 +20,7 @@ const steps = [
 <Base>
   <section class="hero">
     <h1>Red Owl Labs puts AI to work inside your business.</h1>
-    <OwlRow />
+    <Reel />
   </section>
 
   <section class="statement" data-reveal>
@@ -43,11 +43,11 @@ const steps = [
     <ol class="process">{steps.map((s, i) => <li><span>{i + 1}</span><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
     <div class="split">
       <div class="split-text">
-        <p class="lede">Good AI is a second pair of eyes. It reads everything, never gets bored, and knows when to ask.</p>
+        <p class="lede">Good AI reads everything, never gets bored, and knows when to ask.</p>
         <p class="lede">So everything we build shows its working, and leaves the decisions that matter with your people.</p>
         <a class="pill" href="/contact/">Work with us <Arrow /></a>
       </div>
-      <Image class="split-art" src={approach} alt="A great grey owl on a branch at dusk, looking at the camera" widths={[480, 900, 1400]} sizes="(min-width: 800px) 32vw, 100vw" />
+      <Image class="split-art" src={team} alt="Three colleagues working together at a table in a wood-panelled room" widths={[480, 900, 1400]} sizes="(min-width: 800px) 33vw, 100vw" />
     </div>
   </section>
 
