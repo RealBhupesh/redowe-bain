@@ -15,12 +15,14 @@ npm run build    # production files in dist/
 | Name, email, navigation, services | `src/data/site.ts` |
 | Use cases and the homepage demo | `src/data/useCases.ts` |
 | How we work steps | top of `src/pages/index.astro` |
-| Illustrations | `src/components/Tile.astro`, `Parliament.astro`, `Owl.astro` |
+| Photos | `src/assets/photos/` (replace a file, keep its name) |
 | Colors, type, spacing | top of `src/styles/global.css` |
 
 ## Good to know
 
 - The use cases and demo are illustrative and labelled that way. Replace them with real projects when you have them.
 - The contact form opens the visitor's email app. It does not send anything to a server.
+- Photos are from Unsplash under the [Unsplash License](https://unsplash.com/license), free for commercial use. Photographers: Dalibor Perina, Craig Hughes, James Toose, Jevgeni Fil, Angelo Casto, Christoph Nolte, Chris Blonk, Kelly Sikkema, BaljkanN4, Johan Mouchet, Jakub Żerdzicki, Zulfugar Karimov, Tim van der Kuip.
+- The people shown are stock models, not the team.
 - When you have a domain, update `site` in `astro.config.mjs` and the URL in `public/robots.txt`.
 - The earlier Redowl Studio version is in git at commit `ef3f07b`.

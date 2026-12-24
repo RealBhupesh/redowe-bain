@@ -7,7 +7,7 @@ interface Props { title?: string; description?: string; noindex?: boolean }
 const { title, description = site.description, noindex } = Astro.props;
 const full = title ? `${title} · ${site.name}` : `${site.name} · AI for your business`;
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const og = new URL('/og.png', Astro.site).href;
+const og = new URL('/og.jpg', Astro.site).href;
 const path = Astro.url.pathname;
 const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.name, url: Astro.site?.href, email: site.email, description: site.description };
 ---

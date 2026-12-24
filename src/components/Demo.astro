@@ -1,5 +1,6 @@
 ---
-import Owl from './Owl.astro';
+import { Image } from 'astro:assets';
+import watcher from '../assets/photos/watcher.jpg';
 import { useCases } from '../data/useCases';
 const demos = useCases.filter((u) => u.demo).map((u) => ({ id: u.id, ...u.demo! }));
 ---
@@ -22,7 +23,7 @@ const demos = useCases.filter((u) => u.demo).map((u) => ({ id: u.id, ...u.demo! 
         </div>
       </div>
     ))}
-    <svg class="watcher" viewBox="0 -44 240 164" aria-hidden="true"><Owl x={0} base={120} rows={[]} body="#e4311d" mark="#e4311d" eye="#f4f1ea" pupil="#0a0a0a" beak="#f4f1ea" /></svg>
+    <Image class="watcher" src={watcher} alt="" widths={[400, 800, 1100]} sizes="400px" />
   </div>
   <p class="caption">Made-up examples. Yours would run on your own systems and rules.</p>
 </section>
@@ -30,15 +31,11 @@ const demos = useCases.filter((u) => u.demo).map((u) => ({ id: u.id, ...u.demo! 
   const root = document.querySelector<HTMLElement>('.demo')!;
   const pills = root.querySelectorAll<HTMLButtonElement>('[data-demo]');
   const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
-  const eyes = root.querySelectorAll<SVGGElement>('.watcher .pupil');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // The owl's gaze follows the job from what came in, to the steps, to the result.
-  const gaze = [[-20, -4], [-6, -20], [0, -18], [6, -16], [20, -4]];
   let timer = 0;
 
   const show = (panel: HTMLElement, step: number) => {
     panel.querySelectorAll<HTMLElement>('[data-at]').forEach((el) => el.classList.toggle('on', Number(el.dataset.at) <= step));
-    eyes.forEach((e) => { e.style.transform = `translate(${gaze[step][0]}px,${gaze[step][1]}px)`; });
     if (step < 4) timer = window.setTimeout(() => show(panel, step + 1), step === 0 ? 1100 : 750);
   };
   const play = (id: string) => {
@@ -56,7 +53,6 @@ const demos = useCases.filter((u) => u.demo).map((u) => ({ id: u.id, ...u.demo! 
   root.querySelectorAll<HTMLButtonElement>('.approve').forEach((b) => b.addEventListener('click', () => {
     b.hidden = true;
     b.nextElementSibling!.textContent = b.dataset.done!;
-    eyes.forEach((e) => { e.style.transform = 'translate(0,0)'; });
   }));
   const io = new IntersectionObserver(([e]) => {
     if (e.isIntersecting) { io.disconnect(); play(pills[0].dataset.demo!); }

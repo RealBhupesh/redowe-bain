@@ -39,6 +39,6 @@ export const services = [
     name: 'Custom tools',
     text: 'When nothing off the shelf fits, we design and build the software around the job, with AI inside and an interface people like using.',
     goodFor: ['Internal dashboards', 'Quoting and estimating', 'AI features in your own product'],
-    art: 'reports',
+    art: 'custom',
   },
 ] as const;

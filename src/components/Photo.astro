@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { name: string; sizes: string }
+const { name, sizes } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const file = files[`../assets/photos/${name}.jpg`];
+if (!file) throw new Error(`Missing photo: ${name}.jpg`);
+const alts: Record<string, string> = {
+  inbox: 'Six black mailboxes on an orange wall, two stuffed with post',
+  invoices: 'Hands holding a printed form over a desk with a calculator and coffee',
+  support: 'A support agent with a headset smiling at her desk',
+  leads: 'Two people in conversation across a cafe table, seen from above',
+  reports: 'A hand holding a page of printed charts above a desk',
+  knowledge: 'A row of red ring binders on a shelf',
+  custom: 'Two developers at work in a bright office',
+};
+---
+<Image class="photo" src={file.default} alt={alts[name] ?? ''} widths={[480, 800, 1200, 1800]} sizes={sizes} />
