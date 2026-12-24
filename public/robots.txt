@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://redowl.studio/sitemap-index.xml

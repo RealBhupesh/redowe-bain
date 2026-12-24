@@ -1,0 +1,39 @@
+---
+// One geometric owl on a 120-unit grid: two units wide, `rows` of plumage below the head.
+interface Props {
+  x: number;
+  base: number;
+  rows: string[];
+  body: string;
+  mark: string;
+  eye: string;
+  pupil: string;
+  beak: string;
+  look?: [number, number];
+}
+const { x, base, rows, body, mark, eye, pupil, beak, look = [0, 0] } = Astro.props;
+const U = 120;
+const top = base - (rows.length + 1) * U;
+const four = [0, 1, 2, 3];
+const two = [0, 1];
+---
+<g transform={`translate(${x} ${top})`}>
+  <path d={`M0 0V-44L56 0H184L240 -44V${(rows.length + 1) * U}H0Z`} fill={body} />
+  {rows.map((r, i) => (
+    <g transform={`translate(0 ${(i + 1) * U})`} fill={mark}>
+      {r === 'scallop' && two.map((j) => four.map((k) => <path d={`M${k * 60} ${j * 60}h60a30 30 0 0 1-60 0z`} />))}
+      {r === 'quarter' && two.map((k) => <path d={k ? 'M241 0V120H240a120 120 0 0 1-120-120z' : 'M-1 0V120H0a120 120 0 0 0 120-120z'} />)}
+      {r === 'diamond' && two.map((j) => four.map((k) => <path d={`M${k * 60 + 30} ${j * 60 + 6}l24 24-24 24-24-24z`} />))}
+      {r === 'bar' && [0, 1, 2].map((k) => <rect y={k * 40 + 10} width="240" height="20" />)}
+      {r === 'check' && two.map((j) => two.map((k) => <rect x={k * 120 + j * 60 - 0.5} y={j * 60} width="61" height="60" />))}
+    </g>
+  ))}
+  {two.map((k) => (
+    <g transform={`translate(${60 + k * U} 60)`}>
+      <circle r="52" fill={eye} />
+      <g class="pupil" style={`transform:translate(${look[0]}px,${look[1]}px)`}><circle r="26" fill={pupil} /><circle cx="9" cy="-9" r="7" fill={eye} /></g>
+      <path class="lid" d="M-54-54H54V54H-54Z" fill={body} />
+    </g>
+  ))}
+  <path d="M120 74l24 28-24 34-24-34z" fill={beak} />
+</g>

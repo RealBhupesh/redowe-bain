@@ -1,0 +1,14 @@
+---
+import Owl from './Owl.astro';
+// A parliament of owls standing in for a skyline. They notice you.
+const red = '#e4311d', ink = '#0a0a0a', paper = '#f4f1ea', deep = '#a81c0d', blush = '#f6b7a6';
+---
+<svg class="parliament" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A row of six geometric owls, watching you">
+  <rect width="1440" height="600" fill={red} />
+  <Owl x={0} base={600} rows={['scallop', 'scallop']} body={deep} mark={red} eye={paper} pupil={ink} beak={paper} look={[-14, 8]} />
+  <Owl x={240} base={600} rows={['bar']} body={paper} mark={ink} eye={ink} pupil={paper} beak={red} look={[14, -10]} />
+  <Owl x={480} base={600} rows={['diamond', 'quarter', 'diamond']} body={ink} mark={paper} eye={paper} pupil={ink} beak={red} look={[0, 14]} />
+  <Owl x={720} base={600} rows={['quarter', 'scallop']} body={blush} mark={red} eye={paper} pupil={ink} beak={ink} look={[-16, 0]} />
+  <Owl x={960} base={600} rows={[]} body={ink} mark={paper} eye={red} pupil={ink} beak={paper} look={[12, 10]} />
+  <Owl x={1200} base={600} rows={['check', 'bar']} body={paper} mark={red} eye={ink} pupil={paper} beak={ink} look={[-10, -12]} />
+</svg>

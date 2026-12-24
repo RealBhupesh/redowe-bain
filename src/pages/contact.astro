@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { site, services } from '../data/site';
+const timelines = ['ASAP', '1–2 months', 'Flexible'];
+---
+<Base title="Start a project" description="Tell Redowl Studio what you’re building. No pitch deck needed, just a short note.">
+  <section class="page-head">
+    <h1 class="display">Tell us what you’re building</h1>
+    <p class="lede aside">No pitch deck needed, just a short note. We reply within 24 hours.</p>
+  </section>
+  <section class="section contact">
+    <div>
+      <h2 class="label">Email us</h2>
+      <p><a class="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <form id="brief" data-email={site.email}>
+      <h2 class="label">Or draft a brief</h2>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="choices">{services.map((s) => <label><input type="checkbox" name="scope" value={s.name} /><span class="pill">{s.name}</span></label>)}</div>
+      </fieldset>
+      <fieldset>
+        <legend>When do you need it?</legend>
+        <div class="choices">{timelines.map((t) => <label><input type="radio" name="timeline" value={t} /><span class="pill">{t}</span></label>)}</div>
+      </fieldset>
+      <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required /></label>
+      <label class="field"><span>What are you building?</span><textarea name="message" rows="5" required></textarea></label>
+      <button class="bar" type="submit"><span>Open in your email app</span><Arrow /></button>
+      <div class="form-foot">
+        <button class="pill" type="button" id="copy">Copy brief</button>
+        <p role="status" id="status"></p>
+      </div>
+    </form>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#brief')!;
+  const status = document.querySelector('#status')!;
+  const email = form.dataset.email!;
+  const compose = () => {
+    const d = new FormData(form);
+    return [
+      `Name: ${d.get('name')}`,
+      `Scope: ${d.getAll('scope').join(', ') || 'Not sure yet'}`,
+      `Timeline: ${d.get('timeline') ?? 'Not sure yet'}`,
+      '',
+      String(d.get('message')),
+    ].join('\n');
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const subject = `Project inquiry from ${new FormData(form).get('name')}`;
+    location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compose())}`;
+    status.textContent = `Nothing opened? Copy the brief and send it to ${email}.`;
+  });
+  document.querySelector('#copy')!.addEventListener('click', async () => {
+    if (!form.reportValidity()) return;
+    try {
+      await navigator.clipboard.writeText(compose());
+      status.textContent = `Brief copied. Paste it into an email to ${email}.`;
+    } catch {
+      status.textContent = 'Your browser blocked copying. Use the email button instead.';
+    }
+  });
+</script>

@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Parliament from '../components/Parliament.astro';
+import Owl from '../components/Owl.astro';
+import ServiceRows from '../components/ServiceRows.astro';
+import Card from '../components/Card.astro';
+import Cta from '../components/Cta.astro';
+import Arrow from '../components/Arrow.astro';
+import { getProject } from '../data/work';
+const featured = getProject('karak');
+const more = ['solbet', 'darn-good', 'unit-solutions'].map(getProject);
+---
+<Base>
+  <section class="hero">
+    <h1>Redowl designs websites that earn the second look.</h1>
+    <Parliament />
+  </section>
+
+  <section class="statement" data-reveal>
+    <h2 class="display">
+      Most websites disappear <span class="nowrap">on sight<i class="dash" aria-hidden="true"></i></span>
+      <span class="turn">we build the ones people send to their friends.</span>
+    </h2>
+    <p class="lede aside">Custom design, tactile motion, and realtime 3D, built from scratch. Sharp type and custom code, engineered to hold up years from now.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="label">What we do</h2>
+    <ServiceRows />
+  </section>
+
+  <section class="section" id="approach">
+    <h2 class="label">Our approach</h2>
+    <div class="split">
+      <div class="split-text">
+        <p class="lede">You can tell in half a second whether a team actually cared. Every curve, timing beat, and line of type either earns trust or quietly loses it.</p>
+        <p class="lede">So we cut everything unnecessary until only the truest version of your brand remains.</p>
+        <a class="pill" href="/contact/">Work with us <Arrow /></a>
+      </div>
+      <svg class="split-art" viewBox="0 0 360 420" aria-hidden="true">
+        <rect width="360" height="420" fill="#0a0a0a" />
+        <Owl x={60} base={420} rows={['quarter', 'scallop']} body="#e4311d" mark="#0a0a0a" eye="#f4f1ea" pupil="#0a0a0a" beak="#f4f1ea" look={[-14, 6]} />
+      </svg>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="label">Featured project</h2>
+    <a class="featured" href={`/work/${featured.slug}/`}>
+      <div class="featured-text">
+        <h3>{featured.name}: {featured.lead}</h3>
+        <p class="card-type">{featured.type}</p>
+        <p>{featured.summary}</p>
+        <span class="pill">View project <Arrow /></span>
+      </div>
+      <Image src={featured.wide!} alt="KARAK homepage: a glass-red cup of spiced milk tea beside a brass teapot" widths={[600, 900, 1440]} sizes="(min-width: 800px) 50vw, 100vw" />
+    </a>
+  </section>
+
+  <section class="section">
+    <div class="label-row"><h2 class="label">Selected work</h2><a class="pill" href="/work/">All work <Arrow /></a></div>
+    <div class="grid three">{more.map((p) => <Card project={p} />)}</div>
+  </section>
+
+  <Cta />
+</Base>
+
+<script>
+  // Eyes follow the pointer. Left alone, the owls glance around, then all look back at you.
+  const pupils = [...document.querySelectorAll<SVGGElement>('.pupil')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REACH = 20;
+  const place = (p: SVGGElement, x: number, y: number) => { p.style.transform = `translate(${x}px,${y}px)`; };
+  let last = -Infinity, frame = 0;
+
+  const lookAt = (cx: number, cy: number) => {
+    // Read every position before writing any, so layout is only computed once.
+    const boxes = pupils.map((p) => (p.previousElementSibling as Element).getBoundingClientRect());
+    boxes.forEach((r, i) => {
+      const dx = cx - (r.x + r.width / 2), dy = cy - (r.y + r.height / 2);
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(REACH, d / 6) / d;
+      place(pupils[i], dx * k, dy * k);
+    });
+  };
+
+  if (!still) {
+    const onPointer = (e: PointerEvent) => {
+      last = performance.now();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => lookAt(e.clientX, e.clientY));
+    };
+    addEventListener('pointermove', onPointer, { passive: true });
+    addEventListener('pointerdown', onPointer, { passive: true });
+
+    const owls = [...new Set(pupils.map((p) => p.parentElement!.parentElement!))];
+    let beat = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      owls[Math.floor(Math.random() * owls.length)].querySelectorAll('.lid').forEach((l) =>
+        l.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)', offset: 0.45 }, { transform: 'scaleY(1)', offset: 0.55 }, { transform: 'scaleY(0)' }], 260));
+      if (performance.now() - last < 4000) return;
+      beat++;
+      owls.forEach((o) => {
+        const a = Math.random() * Math.PI * 2, seen = beat % 3 === 0;
+        o.querySelectorAll<SVGGElement>('.pupil').forEach((p) => place(p, seen ? 0 : Math.cos(a) * 18, seen ? 0 : Math.sin(a) * 14));
+      });
+    }, 1700);
+  }
+</script>
