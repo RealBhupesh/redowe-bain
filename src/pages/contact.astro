@@ -1,9 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
-import { site, services, contact } from '../data/site';
-const scopes = ['AI audit', ...services.map((s) => s.name)];
-const timelines = ['ASAP', '1–2 months', 'Flexible'];
+import { site, contact } from '../data/site';
 ---
 <Base title="Talk to us" description="Tell Red Owl Labs which job you’d like to hand over. A short note is enough.">
   <section class="page-head">
@@ -21,17 +19,10 @@ const timelines = ['ASAP', '1–2 months', 'Flexible'];
     </div>
     <form id="brief" data-email={site.email}>
       <h2 class="label">Or fill this in</h2>
-      <fieldset>
-        <legend>What sounds useful?</legend>
-        <div class="choices">{scopes.map((s) => <label><input type="checkbox" name="scope" value={s} /><span class="pill">{s}</span></label>)}</div>
-      </fieldset>
-      <fieldset>
-        <legend>When do you need it?</legend>
-        <div class="choices">{timelines.map((t) => <label><input type="radio" name="timeline" value={t} /><span class="pill">{t}</span></label>)}</div>
-      </fieldset>
+      <p class="about" id="about" hidden></p>
+      <input type="hidden" name="scope" />
       <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" maxlength="120" required /></label>
       <label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" maxlength="200" required /></label>
-      <label class="field"><span>Which tools do you use today? (optional)</span><input type="text" name="tools" maxlength="300" /></label>
       <label class="field"><span>What job takes too much time?</span><textarea name="message" rows="5" maxlength="5000" required></textarea></label>
       <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button class="bar" type="submit"><span>Send</span><Arrow /></button>
@@ -52,15 +43,18 @@ const timelines = ['ASAP', '1–2 months', 'Flexible'];
     return [
       `Name: ${d.get('name')}`,
       `Email: ${d.get('email')}`,
-      `Interested in: ${d.getAll('scope').join(', ') || 'Not sure yet'}`,
-      `Tools today: ${d.get('tools') || 'Not given'}`,
-      `Timeline: ${d.get('timeline') ?? 'Not sure yet'}`,
+      ...(d.get('scope') ? [`About: ${d.get('scope')}`] : []),
       '',
       String(d.get('message')),
     ].join('\n');
   };
   const wanted = new URLSearchParams(location.search).get('for');
-  form.querySelectorAll<HTMLInputElement>('[name=scope]').forEach((box) => { if (box.value === wanted) box.checked = true; });
+  if (wanted === 'AI audit') {
+    form.querySelector<HTMLInputElement>('[name=scope]')!.value = wanted;
+    const about = document.querySelector<HTMLElement>('#about')!;
+    about.textContent = 'About: an AI audit';
+    about.hidden = false;
+  }
 
   const send = form.querySelector<HTMLButtonElement>('[type=submit]')!;
   form.addEventListener('submit', async (e) => {
@@ -71,7 +65,7 @@ const timelines = ['ASAP', '1–2 months', 'Flexible'];
     const sent = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...Object.fromEntries(d), scope: d.getAll('scope') }),
+      body: JSON.stringify(Object.fromEntries(d)),
     }).then((r) => r.ok, () => false);
     send.disabled = false;
     if (sent) {

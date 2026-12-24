@@ -2,7 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import Photo from '../components/Photo.astro';
+import Arrow from '../components/Arrow.astro';
+import { Image } from 'astro:assets';
+import team from '../assets/photos/team.jpg';
 import { services } from '../data/site';
+const steps = [
+  { name: 'Audit', text: 'Two weeks to find the right job, and to show you a working demo of it.' },
+  { name: 'Build', text: 'We build it into the tools you already use, so there is nothing new to log in to.' },
+  { name: 'Test', text: 'It runs on your real cases next to your team until you trust what it does.' },
+  { name: 'Run', text: 'It goes live with a person in charge. We look after it every month and move to the next job when you are ready.' },
+];
 ---
 <Base title="Services" description="AI automations, assistants, document AI, and custom tools, built around how your business already works.">
   <section class="page-head">
@@ -18,5 +27,17 @@ import { services } from '../data/site';
       <Photo name={s.art} sizes="(min-width: 800px) 50vw, 100vw" />
     </section>
   ))}
+  <section class="section" id="how-we-work">
+    <h2 class="label">How we work</h2>
+    <ol class="process">{steps.map((s, i) => <li><span>{i + 1}</span><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
+    <div class="split">
+      <div class="split-text">
+        <p class="lede">Good AI reads everything, never gets bored, and knows when to ask.</p>
+        <p class="lede">So everything we build shows its working, and leaves the decisions that matter with your people.</p>
+        <a class="pill" href="/audit/">See how the audit works <Arrow /></a>
+      </div>
+      <Image class="split-art" src={team} alt="Three colleagues working together at a table in a wood-panelled room" widths={[480, 900, 1400]} sizes="(min-width: 800px) 33vw, 100vw" />
+    </div>
+  </section>
   <Cta />
 </Base>

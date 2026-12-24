@@ -35,14 +35,14 @@ export const services = [
     name: 'Assistants',
     text: 'A helper for your team or your customers that answers from your own information and hands over to a person when it should.',
     goodFor: ['Customer questions', 'New staff finding their feet', 'Drafting in your tone of voice'],
-    art: 'support',
+    art: 'assistants',
   },
   {
     id: 'document-ai',
     name: 'Document AI',
     text: 'Turns piles of PDFs, forms, and scans into clean data you can search, check, and use.',
     goodFor: ['Invoices and receipts', 'Contracts and applications', 'Searching years of old files'],
-    art: 'invoices',
+    art: 'documents',
   },
   {
     id: 'custom-tools',
