@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Cta from '../components/Cta.astro';
+import Arrow from '../components/Arrow.astro';
+import { auditLink } from '../data/site';
+const plan = [
+  { when: 'Days 1–3', name: 'Watch', text: 'We talk to the people doing the work and see how it really gets done.' },
+  { when: 'Days 4–6', name: 'Rank', text: 'We work out what each repetitive job costs you, and which ones AI can do well.' },
+  { when: 'Days 7–9', name: 'Prove', text: 'We build a small working demo of the best one, using your own examples.' },
+  { when: 'Day 10', name: 'Decide', text: 'We show you everything. You choose what happens next, including nothing.' },
+];
+const outcomes = ['Your three most expensive repetitive jobs, with hours and cost', 'What AI can take over, and what it should not', 'A working demo of the best one', 'A fixed quote to build it properly'];
+---
+<Base title="AI audit" description="Two weeks, one fixed price. Find out which jobs AI can take off your team, and see one working.">
+  <section class="page-head">
+    <h1 class="display">Two weeks to find out what AI can do for you</h1>
+    <div class="aside">
+      <p class="lede">One fixed price, agreed before we start. You finish with a clear plan and a working demo.</p>
+      <a class="pill lead-pill" href={auditLink}>Ask about an audit <Arrow /></a>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="label">Ten working days</h2>
+    <ol class="process flush">{plan.map((s) => <li><span>{s.when}</span><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
+  </section>
+  <section class="section service">
+    <div class="service-text">
+      <h2>What you keep</h2>
+      <p class="lede">All of it is yours, whether or not you build with us.</p>
+      <ul class="good-for">{outcomes.map((o) => <li>{o}</li>)}</ul>
+    </div>
+    <Photo name="leads" sizes="(min-width: 800px) 50vw, 100vw" />
+  </section>
+  <Cta title="Find the job to hand over first." label="Ask about an audit" href={auditLink} />
+</Base>

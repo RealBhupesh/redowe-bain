@@ -6,10 +6,20 @@ export const site = {
     'Red Owl Labs builds AI into the way your business already works: automations, assistants, document AI, and custom tools.',
 };
 
+// Optional. Each one appears on the site as soon as it is filled in.
+export const contact = {
+  whatsapp: '', // number with country code, digits only
+  booking: '', // full link to a booking calendar
+};
+export const founder: { name: string; role: string; note: string; photo: string } | null = null; // photo: file name in src/assets/photos
+
+export const auditLink = '/contact/?for=AI+audit';
+
 export const nav = [
   { label: 'Services', href: '/services/' },
   { label: 'Use cases', href: '/use-cases/' },
-  { label: 'How we work', href: '/#how-we-work' },
+  { label: 'AI audit', href: '/audit/' },
+  { label: 'Questions', href: '/questions/' },
 ];
 
 export const services = [

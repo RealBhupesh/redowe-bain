@@ -47,13 +47,15 @@ const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', 
       <div class="footer-in">
         <a class="footer-brand" href="/" aria-label="Red Owl Labs, home"><Logo /><span>Red Owl Labs</span></a>
         <ul>
+          <li><a href="/audit/">AI audit</a></li>
           <li><a href="/use-cases/">Use cases</a></li>
           {services.map((s) => <li><a href={`/services/#${s.id}`}>{s.name}</a></li>)}
         </ul>
         <ul>
           <li><a href="/contact/">Talk to us</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={site.studio}>Redowl design studio</a></li>
+          <li><a href="/questions/">Questions</a></li>
+          <li><a href={site.studio}>Sister studio: Redowl</a></li>
           <li><a href="#top">Back to top</a></li>
           <li class="copy">{site.name} ©{new Date().getFullYear()}</li>
         </ul>

@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { founder } from '../data/site';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const photo = founder && files[`../assets/photos/${founder.photo}`];
+if (founder && !photo) throw new Error(`Missing founder photo: src/assets/photos/${founder.photo}`);
+---
+{founder && photo && (
+  <section class="section">
+    <h2 class="label">Who you’ll work with</h2>
+    <div class="split">
+      <div class="split-text">
+        <p class="lede">{founder.note}</p>
+        <p class="signed">{founder.name}, {founder.role}</p>
+      </div>
+      <Image class="split-art" src={photo.default} alt={founder.name} widths={[480, 900, 1400]} sizes="(min-width: 800px) 33vw, 100vw" />
+    </div>
+  </section>
+)}

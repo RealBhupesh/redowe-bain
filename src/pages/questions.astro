@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { questions } from '../data/questions';
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base title="Questions" description="Straight answers on data, mistakes, ownership, and cost before you bring AI into your business.">
+  <section class="page-head">
+    <h1 class="display">Ask us the awkward questions</h1>
+  </section>
+  <section class="section">
+    <h2 class="label">Before you say yes</h2>
+    <div class="faq">
+      {questions.map(({ q, a }) => <details><summary><h3>{q}</h3><i aria-hidden="true"></i></summary><p class="lede">{a}</p></details>)}
+    </div>
+  </section>
+  <Cta title="Still not sure? Ask." />
+  <script type="application/ld+json" set:html={JSON.stringify(faq)} is:inline />
+</Base>

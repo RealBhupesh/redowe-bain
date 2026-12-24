@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
-import { site, services } from '../data/site';
+import { site, services, contact } from '../data/site';
+const scopes = ['AI audit', ...services.map((s) => s.name)];
 const timelines = ['ASAP', '1–2 months', 'Flexible'];
 ---
 <Base title="Talk to us" description="Tell Red Owl Labs which job you’d like to hand over. A short note is enough.">
@@ -13,25 +14,32 @@ const timelines = ['ASAP', '1–2 months', 'Flexible'];
     <div>
       <h2 class="label">Email us</h2>
       <p><a class="mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+      {contact.whatsapp && <p class="direct"><a class="pill" href={`https://wa.me/${contact.whatsapp}`}>Message us on WhatsApp <Arrow /></a></p>}
+      {contact.booking && <p class="direct"><a class="pill" href={contact.booking}>Book a call <Arrow /></a></p>}
+      <h2 class="label next-title">What happens next</h2>
+      <ol class="next"><li>We reply within 24 hours.</li><li>We have a short call about the job.</li><li>We tell you honestly whether AI fits.</li></ol>
     </div>
     <form id="brief" data-email={site.email}>
       <h2 class="label">Or fill this in</h2>
       <fieldset>
         <legend>What sounds useful?</legend>
-        <div class="choices">{services.map((s) => <label><input type="checkbox" name="scope" value={s.name} /><span class="pill">{s.name}</span></label>)}</div>
+        <div class="choices">{scopes.map((s) => <label><input type="checkbox" name="scope" value={s} /><span class="pill">{s}</span></label>)}</div>
       </fieldset>
       <fieldset>
         <legend>When do you need it?</legend>
         <div class="choices">{timelines.map((t) => <label><input type="radio" name="timeline" value={t} /><span class="pill">{t}</span></label>)}</div>
       </fieldset>
-      <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required /></label>
-      <label class="field"><span>Which tools do you use today? (optional)</span><input type="text" name="tools" /></label>
-      <label class="field"><span>What job takes too much time?</span><textarea name="message" rows="5" required></textarea></label>
-      <button class="bar" type="submit"><span>Open in your email app</span><Arrow /></button>
+      <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" maxlength="120" required /></label>
+      <label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" maxlength="200" required /></label>
+      <label class="field"><span>Which tools do you use today? (optional)</span><input type="text" name="tools" maxlength="300" /></label>
+      <label class="field"><span>What job takes too much time?</span><textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+      <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="bar" type="submit"><span>Send</span><Arrow /></button>
       <div class="form-foot">
         <button class="pill" type="button" id="copy">Copy message</button>
         <p role="status" id="status"></p>
       </div>
+      <p class="caption">We only use your details to reply to you.</p>
     </form>
   </section>
 </Base>
@@ -43,6 +51,7 @@ const timelines = ['ASAP', '1–2 months', 'Flexible'];
     const d = new FormData(form);
     return [
       `Name: ${d.get('name')}`,
+      `Email: ${d.get('email')}`,
       `Interested in: ${d.getAll('scope').join(', ') || 'Not sure yet'}`,
       `Tools today: ${d.get('tools') || 'Not given'}`,
       `Timeline: ${d.get('timeline') ?? 'Not sure yet'}`,
@@ -50,11 +59,29 @@ const timelines = ['ASAP', '1–2 months', 'Flexible'];
       String(d.get('message')),
     ].join('\n');
   };
-  form.addEventListener('submit', (e) => {
+  const wanted = new URLSearchParams(location.search).get('for');
+  form.querySelectorAll<HTMLInputElement>('[name=scope]').forEach((box) => { if (box.value === wanted) box.checked = true; });
+
+  const send = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const subject = `AI inquiry from ${new FormData(form).get('name')}`;
-    location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(compose())}`;
-    status.textContent = `Nothing opened? Copy the message and send it to ${email}.`;
+    const d = new FormData(form);
+    send.disabled = true;
+    status.textContent = 'Sending…';
+    const sent = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...Object.fromEntries(d), scope: d.getAll('scope') }),
+    }).then((r) => r.ok, () => false);
+    send.disabled = false;
+    if (sent) {
+      form.reset();
+      status.textContent = 'Sent. We’ll reply within 24 hours.';
+      return;
+    }
+    // Never lose an inquiry: hand the message to the visitor's own email app.
+    status.textContent = `This hasn’t been sent yet. We’re opening it in your email app so you can send it. Nothing opened? Copy the message and email it to ${email}.`;
+    location.href = `mailto:${email}?subject=${encodeURIComponent(`AI inquiry from ${d.get('name')}`)}&body=${encodeURIComponent(compose())}`;
   });
   document.querySelector('#copy')!.addEventListener('click', async () => {
     if (!form.reportValidity()) return;
@@ -62,7 +89,7 @@ const timelines = ['ASAP', '1–2 months', 'Flexible'];
       await navigator.clipboard.writeText(compose());
       status.textContent = `Message copied. Paste it into an email to ${email}.`;
     } catch {
-      status.textContent = 'Your browser blocked copying. Use the email button instead.';
+      status.textContent = 'Your browser blocked copying. Email us directly instead.';
     }
   });
 </script>

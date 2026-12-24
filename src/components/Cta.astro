@@ -1,7 +1,9 @@
 ---
 import Arrow from './Arrow.astro';
+interface Props { title?: string; label?: string; href?: string }
+const { title = 'Give your team its time back.', label = 'Talk to us', href = '/contact/' } = Astro.props;
 ---
 <section class="section cta">
-  <h2 class="display">Give your team its time back.</h2>
-  <a class="bar" href="/contact/"><span>Talk to us</span><Arrow /></a>
+  <h2 class="display">{title}</h2>
+  <a class="bar" href={href}><span>{label}</span><Arrow /></a>
 </section>
