@@ -28,13 +28,11 @@ export async function POST(request) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return reply(503, 'not_configured');
 
-  const scope = Array.isArray(data.scope) ? data.scope.slice(0, 10).map((s) => line(s, 60)).join(', ') : '';
+  const scope = line(data.scope, 60);
   const text = [
     `Name: ${name}`,
     `Email: ${email}`,
-    `Interested in: ${scope || 'Not sure yet'}`,
-    `Tools today: ${line(data.tools, 300) || 'Not given'}`,
-    `Timeline: ${line(data.timeline, 60) || 'Not sure yet'}`,
+    ...(scope ? [`About: ${scope}`] : []),
     '',
     message,
   ].join('\n');

@@ -1,0 +1,55 @@
+---
+import Arrow from './Arrow.astro';
+---
+<section class="section calc" aria-labelledby="calc-title">
+  <h2 class="label" id="calc-title">What is one job costing you?</h2>
+  <div class="calc-grid">
+    <form class="calc-form">
+      <label><span>People who do it</span><input type="number" name="people" value="3" min="1" max="10000" step="1" inputmode="numeric" /></label>
+      <label><span>Hours each, per week</span><input type="number" name="hours" value="5" min="0" max="168" step="any" inputmode="decimal" /></label>
+      <label><span>Cost of one hour</span><input type="number" name="rate" value="25" min="0" max="1000000" step="any" inputmode="decimal" /></label>
+      <label><span>Currency</span>
+        <select name="currency"><option value="USD">US dollar</option><option value="INR">Indian rupee</option><option value="GBP">Pound</option><option value="EUR">Euro</option></select>
+      </label>
+    </form>
+    <div class="calc-result">
+      <p>A year of this job costs about</p>
+      <output class="display" id="calc-cost">$17,250</output>
+      <p class="lede"><span id="calc-hours">690</span> hours a year, over 46 working weeks. How much AI can take on depends on the job. The audit tells you.</p>
+      <a class="pill lead-pill" href="/audit/">See how the audit works <Arrow /></a>
+    </div>
+  </div>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.calc-form')!;
+  const cost = document.querySelector('#calc-cost')!;
+  const hoursOut = document.querySelector('#calc-hours')!;
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  const currency = form.elements.namedItem('currency') as HTMLSelectElement;
+  const typical: Record<string, string> = { USD: '25', INR: '300', GBP: '20', EUR: '22' };
+  let rateEdited = false;
+
+  const value = (name: string) => {
+    const el = field(name);
+    return Math.min(Math.max(Number(el.value) || 0, 0), Number(el.max));
+  };
+  const update = () => {
+    const hours = value('people') * value('hours') * 46;
+    const locale = currency.value === 'INR' ? 'en-IN' : 'en-US';
+    const money = new Intl.NumberFormat(locale, { style: 'currency', currency: currency.value, maximumFractionDigits: 0 });
+    cost.textContent = money.format(hours * value('rate'));
+    hoursOut.textContent = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(hours);
+  };
+  const useTypicalRate = () => { if (!rateEdited) field('rate').value = typical[currency.value]; };
+
+  form.addEventListener('submit', (e) => e.preventDefault());
+  field('rate').addEventListener('input', () => { rateEdited = true; });
+  currency.addEventListener('change', useTypicalRate);
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+
+  const region = navigator.language.split('-').pop();
+  currency.value = region === 'IN' ? 'INR' : region === 'GB' ? 'GBP' : ['DE', 'FR', 'ES', 'IT', 'NL', 'IE', 'PT', 'BE', 'AT', 'FI'].includes(region!) ? 'EUR' : 'USD';
+  useTypicalRate();
+  update();
+</script>

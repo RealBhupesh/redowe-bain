@@ -78,10 +78,6 @@ const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', 
 
       new IntersectionObserver(([e]) => root.classList.toggle('scrolled', !e.isIntersecting)).observe(document.querySelector('.sentinel')!);
 
-      const io = new IntersectionObserver((es) => es.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }), { rootMargin: '0px 0px -20% 0px' });
-      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
     </script>
   </body>
 </html>

@@ -1,71 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import { Image } from 'astro:assets';
-import team from '../assets/photos/team.jpg';
 import Reel from '../components/Reel.astro';
-import ServiceRows from '../components/ServiceRows.astro';
 import Demo from '../components/Demo.astro';
-import UseCaseCard from '../components/UseCaseCard.astro';
+import ServiceRows from '../components/ServiceRows.astro';
+import Calculator from '../components/Calculator.astro';
 import Founder from '../components/Founder.astro';
-import Cta from '../components/Cta.astro';
 import Arrow from '../components/Arrow.astro';
-import { useCases } from '../data/useCases';
-const picks = ['invoices', 'support', 'knowledge'].map((id) => useCases.find((u) => u.id === id)!);
-const steps = [
-  { name: 'Watch', text: 'We sit with your team and find the jobs that eat the most time and need the least judgement.' },
-  { name: 'Build', text: 'We pick one and build it into the tools you already use, so there is nothing new to log in to.' },
-  { name: 'Test', text: 'It runs on your real cases next to your team until you trust what it does.' },
-  { name: 'Run', text: 'It goes live with a person in charge. We look after it every month and move to the next job when you are ready.' },
-];
 ---
 <Base>
   <section class="hero">
-    <h1>Red Owl Labs puts AI to work inside your business.</h1>
+    <div class="hero-top">
+      <h1>Red Owl Labs puts AI to work inside your business.</h1>
+      <div class="hero-lead">
+        <p class="lede">For teams losing hours to repetitive work. We build AI that takes it on, inside the tools you already use.</p>
+        <a class="pill solid" href="/audit/">See how the audit works <Arrow /></a>
+      </div>
+    </div>
     <Reel />
-  </section>
-
-  <section class="statement" data-reveal>
-    <h2 class="display">
-      AI is easy to <span class="nowrap">demo<i class="dash" aria-hidden="true"></i></span>
-      <span class="turn">we make it part of how you work.</span>
-    </h2>
-    <p class="lede aside">We find the slow, repetitive jobs in your business and build AI that takes them on, inside the tools your team already uses.</p>
-  </section>
-
-  <section class="section">
-    <h2 class="label">What we build</h2>
-    <ServiceRows />
   </section>
 
   <Demo />
 
-  <section class="section" id="how-we-work">
-    <h2 class="label">How we work</h2>
-    <ol class="process">{steps.map((s, i) => <li><span>{i + 1}</span><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
-    <div class="split">
-      <div class="split-text">
-        <p class="lede">Good AI reads everything, never gets bored, and knows when to ask.</p>
-        <p class="lede">So everything we build shows its working, and leaves the decisions that matter with your people.</p>
-        <a class="pill" href="/contact/">Work with us <Arrow /></a>
-      </div>
-      <Image class="split-art" src={team} alt="Three colleagues working together at a table in a wood-panelled room" widths={[480, 900, 1400]} sizes="(min-width: 800px) 33vw, 100vw" />
-    </div>
+  <section class="section">
+    <div class="label-row"><h2 class="label">What we build</h2><a class="pill" href="/use-cases/">See use cases <Arrow /></a></div>
+    <ServiceRows />
   </section>
+
+  <Calculator />
 
   <section class="section first-step">
     <h2 class="label">The first step</h2>
     <p class="display"><span>Two weeks.</span> <span>One fixed price.</span> <span>A working demo.</span></p>
-    <div class="aside">
-      <p class="lede">An AI audit finds your three most expensive repetitive jobs and shows you one of them handled, before you commit to anything bigger.</p>
-      <a class="pill lead-pill" href="/audit/">See how the audit works <Arrow /></a>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="label-row"><h2 class="label">Places to start</h2><a class="pill" href="/use-cases/">All use cases <Arrow /></a></div>
-    <div class="grid three">{picks.map((u) => <UseCaseCard item={u} />)}</div>
+    <p class="lede aside">An AI audit finds your three most expensive repetitive jobs and shows you one of them handled, before you commit to anything bigger.</p>
+    <a class="bar" href="/contact/?for=AI+audit"><span>Ask about an audit</span><Arrow /></a>
   </section>
 
   <Founder />
-  <Cta />
 </Base>
