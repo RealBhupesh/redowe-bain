@@ -1,4 +1,4 @@
-# Redowl Studio website
+# Red Owl Labs website
 
 Static site built with [Astro](https://astro.build). Needs Node 22.12 or newer.
 
@@ -12,16 +12,15 @@ npm run build    # production files in dist/
 
 | Change | File |
 | --- | --- |
-| Email, navigation, services | `src/data/site.ts` |
-| Projects and case study text | `src/data/work.ts` |
-| Project images | `src/assets/work/` (`<slug>.webp`, plus optional `-wide`, `-detail`, `-mobile`) |
+| Name, email, navigation, services | `src/data/site.ts` |
+| Use cases and the homepage demo | `src/data/useCases.ts` |
+| How we work steps | top of `src/pages/index.astro` |
+| Illustrations | `src/components/Tile.astro`, `Parliament.astro`, `Owl.astro` |
 | Colors, type, spacing | top of `src/styles/global.css` |
-| Hero owls | `src/components/Parliament.astro` and `Owl.astro` |
 
-Add a project by adding an entry to `src/data/work.ts` and a matching `<slug>.webp`. Its page is created automatically.
+## Good to know
 
-## Before replacing the current redowl.studio
-
-- Case study buttons link to `https://redowl.studio/case-studies/...`. Keep those pages hosted, or change `live` in `src/data/work.ts`.
+- The use cases and demo are illustrative and labelled that way. Replace them with real projects when you have them.
 - The contact form opens the visitor's email app. It does not send anything to a server.
-- `public/og.png` is the image shown when the site is shared.
+- When you have a domain, update `site` in `astro.config.mjs` and the URL in `public/robots.txt`.
+- The earlier Redowl Studio version is in git at commit `ef3f07b`.

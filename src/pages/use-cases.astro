@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import UseCaseCard from '../components/UseCaseCard.astro';
+import Cta from '../components/Cta.astro';
+import { useCases } from '../data/useCases';
+const teams = ['All', ...new Set(useCases.map((u) => u.team))];
+---
+<Base title="Use cases" description="Everyday jobs AI can take on, from sorting an inbox to entering invoices, with a person still in charge.">
+  <section class="page-head">
+    <h1 class="display">Start with the job nobody wants</h1>
+    <p class="lede aside">These are examples of what we can build. If yours isn’t here, describe it and we’ll tell you what’s possible.</p>
+  </section>
+  <section class="section">
+    <div class="label-row">
+      <h2 class="label">Use cases</h2>
+      <div class="filters" role="group" aria-label="Filter by team">
+        {teams.map((t, i) => <button class="pill" type="button" data-team={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+      </div>
+    </div>
+    <div class="grid three">{useCases.map((u) => <div data-item={u.team}><UseCaseCard item={u} /></div>)}</div>
+  </section>
+  <Cta />
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-team]');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-item]').forEach((el) => {
+      el.hidden = b.dataset.team !== 'All' && el.dataset.item !== b.dataset.team;
+    });
+  }));
+</script>

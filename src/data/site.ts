@@ -1,39 +1,44 @@
 export const site = {
-  name: 'Redowl Studio',
+  name: 'Red Owl Labs',
   email: 'hello@redowl.studio',
+  studio: 'https://redowl.studio/',
   description:
-    'Redowl is a web design studio. Custom design, tactile motion, and realtime 3D, built from scratch.',
+    'Red Owl Labs builds AI into the way your business already works: automations, assistants, document AI, and custom tools.',
 };
 
 export const nav = [
-  { label: 'Work', href: '/work/' },
   { label: 'Services', href: '/services/' },
-  { label: 'Approach', href: '/#approach' },
+  { label: 'Use cases', href: '/use-cases/' },
+  { label: 'How we work', href: '/#how-we-work' },
 ];
 
 export const services = [
   {
-    id: 'custom-websites',
-    name: 'Custom websites',
-    text: 'Editorial sites designed and coded from a blank file. Fast, responsive, and unmistakably yours.',
-    seenIn: ['solbet', 'karak'],
+    id: 'automations',
+    name: 'Automations',
+    text: 'The repetitive work between your apps, handled. AI reads what comes in, decides where it goes, and does the typing.',
+    goodFor: ['Sorting an inbox', 'Copying details between systems', 'Chasing replies and follow-ups'],
+    art: 'inbox',
   },
   {
-    id: 'interactive',
-    name: 'Interactive',
-    text: 'Motion and micro-interactions with physical weight, built to reward curiosity without slowing anyone down.',
-    seenIn: ['smile-gallery', 'darn-good'],
+    id: 'assistants',
+    name: 'Assistants',
+    text: 'A helper for your team or your customers that answers from your own information and hands over to a person when it should.',
+    goodFor: ['Customer questions', 'New staff finding their feet', 'Drafting in your tone of voice'],
+    art: 'support',
   },
   {
-    id: 'design-revamps',
-    name: 'Design revamps',
-    text: 'Turning dated, crowded products into clear visual systems where the hierarchy speaks for itself.',
-    seenIn: ['unit-solutions'],
+    id: 'document-ai',
+    name: 'Document AI',
+    text: 'Turns piles of PDFs, forms, and scans into clean data you can search, check, and use.',
+    goodFor: ['Invoices and receipts', 'Contracts and applications', 'Searching years of old files'],
+    art: 'invoices',
   },
   {
-    id: 'realtime-3d',
-    name: 'Realtime 3D',
-    text: 'Custom shaders and lightweight 3D scenes tuned to stay fluid in the browser without draining batteries.',
-    seenIn: ['grassworks-meadow'],
+    id: 'custom-tools',
+    name: 'Custom tools',
+    text: 'When nothing off the shelf fits, we design and build the software around the job, with AI inside and an interface people like using.',
+    goodFor: ['Internal dashboards', 'Quoting and estimating', 'AI features in your own product'],
+    art: 'reports',
   },
-];
+] as const;

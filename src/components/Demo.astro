@@ -1,0 +1,67 @@
+---
+import Owl from './Owl.astro';
+import { useCases } from '../data/useCases';
+const demos = useCases.filter((u) => u.demo).map((u) => ({ id: u.id, ...u.demo! }));
+---
+<section class="section demo" aria-labelledby="demo-title">
+  <div class="label-row">
+    <h2 class="label" id="demo-title">See how it works</h2>
+    <div class="filters" role="group" aria-label="Choose an example">
+      {demos.map((d, i) => <button class="pill" type="button" data-demo={d.id} aria-pressed={i === 0 ? 'true' : 'false'}>{d.tab}</button>)}
+    </div>
+  </div>
+  <div class="stage">
+    {demos.map((d, i) => (
+      <div class:list={['panel', { current: i === 0 }]} data-panel={d.id}>
+        <div class="note" data-at="0"><h3>{d.from}</h3><p>{d.input}</p></div>
+        <ol class="steps">{d.steps.map((s, j) => <li data-at={j + 1}>{s}</li>)}</ol>
+        <div class="note" data-at="4">
+          <h3>{d.outTitle}</h3><p>{d.output}</p>
+          <button class="approve" type="button" data-done={d.done}>{d.action}</button>
+          <p class="done" role="status"></p>
+        </div>
+      </div>
+    ))}
+    <svg class="watcher" viewBox="0 -44 240 164" aria-hidden="true"><Owl x={0} base={120} rows={[]} body="#e4311d" mark="#e4311d" eye="#f4f1ea" pupil="#0a0a0a" beak="#f4f1ea" /></svg>
+  </div>
+  <p class="caption">Made-up examples. Yours would run on your own systems and rules.</p>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('.demo')!;
+  const pills = root.querySelectorAll<HTMLButtonElement>('[data-demo]');
+  const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
+  const eyes = root.querySelectorAll<SVGGElement>('.watcher .pupil');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The owl's gaze follows the job from what came in, to the steps, to the result.
+  const gaze = [[-20, -4], [-6, -20], [0, -18], [6, -16], [20, -4]];
+  let timer = 0;
+
+  const show = (panel: HTMLElement, step: number) => {
+    panel.querySelectorAll<HTMLElement>('[data-at]').forEach((el) => el.classList.toggle('on', Number(el.dataset.at) <= step));
+    eyes.forEach((e) => { e.style.transform = `translate(${gaze[step][0]}px,${gaze[step][1]}px)`; });
+    if (step < 4) timer = window.setTimeout(() => show(panel, step + 1), step === 0 ? 1100 : 750);
+  };
+  const play = (id: string) => {
+    clearTimeout(timer);
+    pills.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.demo === id)));
+    panels.forEach((p) => {
+      const current = p.dataset.panel === id;
+      p.classList.toggle('current', current);
+      if (!current) return;
+      p.querySelector<HTMLButtonElement>('.approve')!.hidden = false;
+      p.querySelector('.done')!.textContent = '';
+      show(p, still ? 4 : 0);
+    });
+  };
+  root.querySelectorAll<HTMLButtonElement>('.approve').forEach((b) => b.addEventListener('click', () => {
+    b.hidden = true;
+    b.nextElementSibling!.textContent = b.dataset.done!;
+    eyes.forEach((e) => { e.style.transform = 'translate(0,0)'; });
+  }));
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { io.disconnect(); play(pills[0].dataset.demo!); }
+  }, { threshold: 0.35 });
+  io.observe(root.querySelector('.stage')!);
+  // A choice made before autoplay starts must win over it.
+  pills.forEach((p) => p.addEventListener('click', () => { io.disconnect(); play(p.dataset.demo!); }));
+</script>

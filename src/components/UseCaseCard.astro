@@ -1,0 +1,13 @@
+---
+import Tile from './Tile.astro';
+import type { UseCase } from '../data/useCases';
+interface Props { item: UseCase; heading?: 'h2' | 'h3' }
+const { item: u, heading: H = 'h3' } = Astro.props;
+---
+<article class="card">
+  <Tile art={u.art} />
+  <H class="card-title">{u.title}</H>
+  <p class="card-type">{u.team}</p>
+  <p class="card-text">{u.text}</p>
+  <p class="card-check">{u.check}</p>
+</article>

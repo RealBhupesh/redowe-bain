@@ -1,26 +1,22 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
+import Tile from '../components/Tile.astro';
 import { services } from '../data/site';
-import { getProject } from '../data/work';
 ---
-<Base title="Services" description="Custom websites, interactive experiences, design revamps, and realtime 3D from Redowl Studio.">
+<Base title="Services" description="AI automations, assistants, document AI, and custom tools, built around how your business already works.">
   <section class="page-head">
-    <h1 class="display">Everything from a blank file to a live site</h1>
+    <h1 class="display">AI built around the job, not the hype</h1>
   </section>
-  {services.map((s) => {
-    const seen = s.seenIn.map(getProject);
-    return (
-      <section class="section service" id={s.id}>
-        <div class="service-text">
-          <h2>{s.name}</h2>
-          <p class="lede">{s.text}</p>
-          <p class="seen">See it in {seen.map((p, i) => <>{i > 0 && ' and '}<a href={`/work/${p.slug}/`}>{p.name}</a></>)}</p>
-        </div>
-        <a href={`/work/${seen[0].slug}/`} tabindex="-1" aria-hidden="true"><Image src={seen[0].poster} alt="" widths={[600, 1080, 1920]} sizes="(min-width: 800px) 50vw, 100vw" /></a>
-      </section>
-    );
-  })}
+  {services.map((s) => (
+    <section class="section service" id={s.id}>
+      <div class="service-text">
+        <h2>{s.name}</h2>
+        <p class="lede">{s.text}</p>
+        <ul class="good-for" aria-label="Good for">{s.goodFor.map((g) => <li>{g}</li>)}</ul>
+      </div>
+      <Tile art={s.art} />
+    </section>
+  ))}
   <Cta />
 </Base>

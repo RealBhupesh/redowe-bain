@@ -1,0 +1,40 @@
+---
+// Flat geometric illustrations on a 60-unit grid, one per kind of job.
+import Owl from './Owl.astro';
+import type { Art } from '../data/useCases';
+interface Props { art: Art }
+const { art } = Astro.props;
+const red = '#e4311d', ink = '#0a0a0a', paper = '#f4f1ea', deep = '#a81c0d', blush = '#f6b7a6';
+const bg = { inbox: red, invoices: blush, support: ink, leads: paper, reports: deep, knowledge: red }[art];
+const range = (n: number) => [...Array(n).keys()];
+---
+<svg class="tile" viewBox="0 0 480 300" aria-hidden="true">
+  <rect width="480" height="300" fill={bg} />
+  {art === 'inbox' && range(3).map((r) => range(4).map((c) => {
+    const hot = r === 1 && c === 2;
+    return <g transform={`translate(${c * 108 + 30} ${r * 84 + 33})`}><rect width="96" height="66" fill={hot ? ink : paper} /><path d="M0 0l48 40L96 0" fill="none" stroke={hot ? paper : red} stroke-width="6" /></g>;
+  }))}
+  {art === 'invoices' && range(3).map((i) => (
+    <g transform={`translate(${60 + i * 126} ${84 - i * 24})`}>
+      <path d="M0 0H78L108 30V300H0Z" fill={i === 2 ? red : paper} /><path d="M78 0V30H108Z" fill={ink} />
+      {range(4).map((l) => <rect x="16" y={54 + l * 26} width={l === 3 ? 40 : 76} height="8" fill={i === 2 ? paper : ink} />)}
+    </g>
+  ))}
+  {art === 'support' && <g>
+    <path d="M36 42H276V150H96L60 186V150H36Z" fill={paper} />
+    {range(3).map((i) => <circle cx={108 + i * 48} cy="96" r="13" fill={ink} />)}
+    <path d="M204 168H444V264H420V294L390 264H204Z" fill={red} />
+    <path d="M288 214l24 24 48-48" fill="none" stroke={paper} stroke-width="14" />
+  </g>}
+  {art === 'leads' && range(5).map((r) => range(8).map((c) => {
+    const on = r >= 4 - Math.floor(c / 1.7);
+    return <circle cx={c * 60 + 30} cy={r * 60 + 30} r="25" fill={c === 7 && r === 0 ? red : on ? ink : blush} />;
+  }))}
+  {art === 'reports' && [90, 150, 120, 210, 180, 252].map((h, i) => (
+    <g><rect x={30 + i * 72} y={300 - h} width="60" height={h} fill={i === 5 ? red : i % 2 ? blush : paper} /><path d={`M${30 + i * 72} ${300 - h}a30 30 0 0 0 60 0z`} fill={ink} /></g>
+  ))}
+  {art === 'knowledge' && <g>
+    {range(8).map((i) => <rect x={i * 60} y={i % 2 ? 60 : 96} width="54" height="240" fill={i % 3 === 0 ? paper : i % 3 === 1 ? ink : blush} />)}
+    <Owl x={120} base={300} rows={[]} body={ink} mark={paper} eye={paper} pupil={ink} beak={red} look={[10, -12]} />
+  </g>}
+</svg>
